@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:view.title.escaped/></title>
+  <meta content='#6366f1' name='theme-color'/>
+
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap' rel='stylesheet'/>
+
+  <!-- 在页面渲染前设置主题，避免深色模式闪屏 -->
+  <script>//<![CDATA[
+  (function(){
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) { t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+  //]]></script>
+
+<b:skin version='1.0.0'><![CDATA[
+/* =========================================================
+   Modern Blogger Theme
+   想换主色？改下面的 --accent / --accent-2 即可
+   ========================================================= */
+:root{
+  --accent:#6366f1;
+  --accent-2:#ec4899;
+  --accent-soft:rgba(99,102,241,.10);
+
+  --bg:#f7f7fb;
+  --bg-glass:rgba(247,247,251,.78);
+  --surface:#ffffff;
+  --text:#1c1f2b;
+  --muted:#6b7084;
+  --border:#e7e8ef;
+  --code-bg:#f3f3f6;
+  --code-text:#2b2f3a;
+  --code-btn-hover:rgba(0,0,0,.07);
+
+  --radius:18px;
+  --shadow:0 1px 2px rgba(20,20,40,.04),0 12px 32px rgba(20,20,40,.08);
+  --maxw:1140px;
+  --readw:880px;   /* 文章页正文宽度，想更宽/更窄改这里 */
+  /* 左上角头像：把 none 换成 url('你的图片地址')，例如 url('https://blogger.googleusercontent.com/img/b/xxx/s96/logo.png') */
+  --logo:none;
+  --logo-size:30px;
+  --logo-radius:8px;   /* 改成 50% 就是圆形头像 */
+  --font:'Inter','Noto Sans SC',system-ui,-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme='dark']{
+  --accent-soft:rgba(129,140,248,.14);
+  --bg:#0e1016;
+  --bg-glass:rgba(14,16,22,.75);
+  --surface:#161922;
+  --text:#e8eaf1;
+  --muted:#9198ab;
+  --border:#252936;
+  --code-bg:#12141c;
+  --code-text:#e2e5ee;
+  --code-btn-hover:rgba(255,255,255,.08);
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.4);
+}
+
+/* ---------- 基础 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  transition:background-color .3s,color .3s;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto}
+button{font:inherit}
+::selection{background:var(--accent);color:#fff}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.section,.widget{margin:0}
+.widget ul{padding:0}
+
+/* ---------- 阅读进度条 ---------- */
+.progress{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transform:scaleX(0);transform-origin:0 50%;
+}
+body.multi .progress{display:none}
+
+/* ---------- 顶栏 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg-glass);
+  -webkit-backdrop-filter:saturate(180%) blur(16px);
+  backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+.site-header.scrolled{border-bottom-color:var(--border)}
+.header-inner{display:flex;align-items:center;gap:28px;height:66px;position:relative}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:800;font-size:1.15rem;letter-spacing:-.02em;white-space:nowrap;
+}
+.brand::before{
+  content:'';width:var(--logo-size);height:var(--logo-size);border-radius:var(--logo-radius);flex:none;
+  background:var(--logo) center/cover no-repeat,linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 4px 14px rgba(99,102,241,.25);
+}
+.brand-desc{display:none}
+.nav-wrap{flex:1;min-width:0}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-list::-webkit-scrollbar{display:none}
+.nav-list a{
+  display:block;padding:8px 14px;border-radius:999px;white-space:nowrap;
+  color:var(--muted);font-size:.94rem;font-weight:500;transition:color .2s,background .2s;
+}
+.nav-list a:hover,.nav-list a.active{color:var(--text);background:var(--surface)}
+.nav-list a.ext::after{content:'\2197';margin-left:3px;font-size:.8em;opacity:.55}
+.header-actions{display:flex;gap:8px;margin-left:auto}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  display:inline-grid;place-items:center;transition:border-color .2s,color .2s,transform .2s;
+}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:18px;height:18px}
+.icon-sun{display:none}
+html[data-theme='dark'] .icon-sun{display:block}
+html[data-theme='dark'] .icon-moon{display:none}
+.menu-btn{display:none}
+
+.search-bar{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.search-bar.open{max-height:96px}
+.search-form{max-width:var(--maxw);margin:0 auto;padding:4px 20px 16px}
+.search-input{
+  width:100%;height:50px;padding:0 20px;border-radius:14px;outline:none;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* ---------- 首页 Hero ---------- */
+.hero{padding:80px 0 40px;position:relative}
+.hero::before{
+  content:'';position:absolute;z-index:-1;top:-40px;left:50%;width:min(900px,100%);height:420px;
+  transform:translateX(-50%);filter:blur(80px);opacity:.22;pointer-events:none;
+  background:radial-gradient(circle at 30% 40%,var(--accent),transparent 60%),
+             radial-gradient(circle at 70% 60%,var(--accent-2),transparent 60%);
+}
+.kicker{
+  display:inline-block;margin-bottom:14px;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+}
+.hero-title{
+  margin:0 0 18px;font-weight:900;line-height:1.08;letter-spacing:-.04em;
+  font-size:clamp(2.3rem,6vw,4rem);
+  background:linear-gradient(135deg,var(--text) 35%,var(--accent) 75%,var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-desc{margin:0;max-width:640px;font-size:1.15rem;color:var(--muted)}
+.hero-desc:empty{display:none}
+
+/* ---------- 主体 ---------- */
+.main-wrap{padding:24px 0 96px;min-height:60vh}
+body.home .main-wrap{padding-top:40px}
+body.single .main-wrap .container{max-width:calc(var(--readw) + 40px)}
+.page-heading{padding:48px 0 32px}
+.page-heading h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;line-height:1.2}
+
+/* ---------- 文章卡片 ---------- */
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px}
+.card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.card-thumb{
+  display:block;position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+}
+.card-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.card:hover .card-thumb img{transform:scale(1.05)}
+.card-thumb--empty{display:grid;place-items:center}
+.card-thumb--empty span{
+  font-size:3rem;font-weight:900;color:rgba(255,255,255,.9);letter-spacing:-.04em;
+  text-shadow:0 6px 30px rgba(0,0,0,.2);
+}
+.card-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.chip{
+  display:inline-block;align-self:flex-start;margin-bottom:12px;padding:4px 11px;border-radius:999px;
+  font-size:.75rem;font-weight:600;background:var(--accent-soft);color:var(--accent);
+  transition:background .2s,color .2s;
+}
+.chip:hover{background:var(--accent);color:#fff}
+.card-title{margin:0 0 10px;font-size:1.2rem;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.card-title a{transition:color .2s}
+.card-title a:hover{color:var(--accent)}
+.card-excerpt{
+  margin:0 0 20px;font-size:.95rem;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-meta{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.dot{opacity:.45}
+
+/* 首页第一篇：大图横向精选 */
+@media (min-width:900px){
+  body.home .post-grid>.card:first-child{grid-column:1/-1;flex-direction:row}
+  body.home .post-grid>.card:first-child .card-thumb{flex:1.25;aspect-ratio:auto;min-height:360px}
+  body.home .post-grid>.card:first-child .card-body{flex:1;padding:44px;justify-content:center}
+  body.home .post-grid>.card:first-child .card-title{font-size:1.9rem;line-height:1.3;letter-spacing:-.025em}
+  body.home .post-grid>.card:first-child .card-excerpt{-webkit-line-clamp:4;font-size:1.02rem}
+  body.home .post-grid>.card:first-child .card-meta{margin-top:0}
+}
+
+/* ---------- 分页 ---------- */
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:56px}
+.pager-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:.95rem;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.pager-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.pager-btn.older{margin-left:auto}
+
+/* ---------- 文章页 ---------- */
+.post-header{padding:56px 0 32px}
+.post-header .chip{margin:0 6px 0 0}
+.post-title{margin:14px 0 22px;font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:900;line-height:1.22;letter-spacing:-.03em}
+.post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.9rem;color:var(--muted)}
+.post-meta .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.post-meta .author{color:var(--text);font-weight:600}
+
+.post-body{font-size:1.08rem;line-height:1.95;word-wrap:break-word;overflow-wrap:break-word}
+.post-body p{margin:0 0 1.4em}
+.post-body h2,.post-body h3,.post-body h4{line-height:1.35;letter-spacing:-.02em;scroll-margin-top:90px}
+.post-body h2{font-size:1.65rem;margin:2.2em 0 .8em}
+.post-body h3{font-size:1.32rem;margin:1.9em 0 .7em}
+.post-body h4{font-size:1.12rem;margin:1.6em 0 .6em}
+.post-body a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.post-body img{border-radius:14px}
+.post-body .separator a{margin-left:0!important;margin-right:0!important}
+.post-body blockquote{
+  margin:1.8em 0;padding:16px 22px;border-radius:0 14px 14px 0;
+  border-left:4px solid var(--accent);background:var(--accent-soft);color:var(--text);
+}
+.post-body blockquote p:last-child{margin-bottom:0}
+.post-body code{font-family:var(--mono);font-size:.88em}
+.post-body :not(pre)>code{padding:.15em .45em;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.post-body pre{
+  margin:1.8em 0;padding:20px 22px;border-radius:14px;overflow-x:auto;
+  background:var(--code-bg);color:var(--code-text);font-size:.9rem;line-height:1.7;
+  border:1px solid var(--border);
+}
+.post-body pre code{background:none;color:inherit;padding:0}
+
+/* ---------- 代码块：标题栏 + 换行 + 复制 ---------- */
+.post-body .code-block{
+  margin:1.8em 0;border-radius:16px;overflow:hidden;
+  background:var(--code-bg);border:1px solid var(--border);
+}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 2px 20px}
+.code-lang{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:.82rem;font-weight:700;color:var(--text)}
+.code-lang svg{width:16px;height:16px}
+.code-actions{display:flex;gap:6px}
+.code-btn{
+  width:34px;height:34px;padding:0;border:0;border-radius:10px;cursor:pointer;
+  display:inline-grid;place-items:center;background:transparent;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.code-btn:hover{background:var(--code-btn-hover);color:var(--text)}
+.code-btn.on{background:var(--code-btn-hover);color:var(--text)}
+.code-btn.done{color:#16a34a}
+.code-btn svg{width:17px;height:17px}
+.code-btn .i-check{display:none}
+.code-btn.done .i-copy{display:none}
+.code-btn.done .i-check{display:block}
+/* 覆盖从别处粘贴进来的内联样式，保证所有代码块风格统一 */
+.post-body .code-block pre{
+  margin:0!important;padding:8px 22px 20px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:var(--code-text);
+  font-size:.88rem!important;line-height:1.75!important;white-space:pre!important;overflow-x:auto;
+}
+.post-body .code-block pre,.post-body .code-block pre *{font-family:var(--mono)!important}
+.post-body .code-block pre *{background:transparent!important}
+.post-body .code-block.wrap pre{white-space:pre-wrap!important;word-break:break-all}
+/* 深色模式下，粘贴来的语法高亮颜色反相处理，避免深色字看不清 */
+html[data-theme='dark'] .code-block.colored pre{color:#2b2f3a;filter:invert(1) hue-rotate(180deg)}
+.post-body table:not(.tr-caption-container){
+  display:block;width:100%;overflow-x:auto;margin:1.8em 0;border-collapse:collapse;font-size:.95rem;
+}
+.post-body table:not(.tr-caption-container) th,
+.post-body table:not(.tr-caption-container) td{padding:10px 14px;border:1px solid var(--border);text-align:left}
+.post-body table:not(.tr-caption-container) th{background:var(--accent-soft)}
+.post-body .tr-caption{font-size:.85rem;color:var(--muted)}
+.post-body ul,.post-body ol{padding-left:1.5em;margin:0 0 1.4em}
+.post-body li{margin:.4em 0}
+.post-body hr{border:0;height:1px;background:var(--border);margin:3em 0}
+.post-body iframe{max-width:100%;border-radius:14px}
+
+.post-footer{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  margin-top:48px;padding-top:28px;border-top:1px solid var(--border);
+}
+.post-tags{display:flex;flex-wrap:wrap;gap:8px}
+.post-tags .chip{margin:0}
+.share-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:600;font-size:.9rem;
+  transition:border-color .2s,color .2s;
+}
+.share-btn:hover{border-color:var(--accent);color:var(--accent)}
+.share-btn svg{width:16px;height:16px}
+
+/* ---------- 文章目录 TOC ---------- */
+.toc{margin:0 0 36px}
+.toc-inner{padding:16px 20px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.toc-title{
+  display:flex;justify-content:space-between;align-items:center;margin:0;cursor:pointer;user-select:none;
+  font-size:.82rem;font-weight:700;letter-spacing:.08em;color:var(--muted);
+}
+.toc-title::after{
+  content:'';width:7px;height:7px;margin-right:4px;transform:rotate(45deg);transition:transform .2s;
+  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+}
+.toc.open .toc-title::after{transform:rotate(-135deg)}
+.toc-list{list-style:none;margin:0;padding:0;display:none}
+.toc.open .toc-list{display:block;margin-top:12px}
+.toc-list li{margin:0}
+.toc-list a{
+  display:block;padding:6px 12px;font-size:.9rem;line-height:1.55;color:var(--muted);
+  border-left:2px solid var(--border);transition:color .2s,border-color .2s;
+}
+.toc-list a:hover{color:var(--text)}
+.toc-list a.active{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.toc-list .lv-2 a{padding-left:26px}
+.toc-list .lv-3 a{padding-left:40px;font-size:.86rem}
+
+/* 宽屏：目录固定在左侧，跟随滚动 */
+@media (min-width:1200px){
+  body.has-toc .main-wrap .container{max-width:calc(var(--readw) + 320px)}
+  body.has-toc .post{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:40px}
+  body.has-toc .post>*{grid-column:2;min-width:0}
+  body.has-toc .post>.toc{grid-column:1;grid-row:1 / span 8;margin:0;padding-top:56px}
+  .toc-inner{
+    position:sticky;top:96px;max-height:calc(100vh - 120px);overflow-y:auto;
+    padding:0;border:0;background:none;scrollbar-width:thin;
+  }
+  .toc-title{cursor:default;margin-bottom:14px}
+  .toc-title::after{display:none}
+  .toc-list{display:block}
+}
+
+/* ---------- 评论（Blogger 默认评论结构） ---------- */
+.comments-wrap{margin-top:56px;padding:32px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border)}
+.comments-wrap h3,.comments-wrap h4,.comments .title{margin:0 0 20px;font-size:1.25rem;letter-spacing:-.01em}
+.comments ol,.comments ul{list-style:none;margin:0;padding:0}
+.comments .comment{padding:18px 0;border-bottom:1px solid var(--border)}
+.comments .comment:last-child{border-bottom:0}
+.comments .comment-replies{margin-left:28px;padding-left:18px;border-left:2px solid var(--border)}
+.comments .avatar-image-container{float:left;width:40px;height:40px;margin-right:14px;border-radius:50%;overflow:hidden}
+.comments .avatar-image-container img{width:100%;height:100%;object-fit:cover}
+.comments .comment-block{overflow:hidden}
+.comments .comment-header{font-size:.9rem;margin-bottom:6px}
+.comments .comment-header .user{font-weight:600}
+.comments .comment-header .datetime,.comments .comment-header .datetime a{color:var(--muted);font-size:.82rem;margin-left:8px}
+.comments .comment-content{margin:0 0 8px;font-size:.98rem;line-height:1.8}
+.comments .comment-actions a,.comments .comment-footer a{font-size:.84rem;color:var(--accent);margin-right:14px}
+.comments .thread-toggle{font-size:.84rem;color:var(--muted)}
+.comment-form iframe,#comment-editor{width:100%;border-radius:12px}
+html[data-theme='dark'] #comment-editor{filter:invert(.88) hue-rotate(180deg)}
+
+/* ---------- 空状态 / 404 ---------- */
+.empty-state{text-align:center;padding:120px 0}
+.empty-state h1{
+  margin:0;font-size:6rem;font-weight:900;letter-spacing:-.05em;line-height:1;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.empty-state p{color:var(--muted);margin:16px 0 28px}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 24px rgba(99,102,241,.3);
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer{border-top:1px solid var(--border);padding:56px 0 36px;background:var(--surface)}
+.footer-widgets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;margin-bottom:40px}
+.footer-widgets:empty{display:none}
+.footer-widgets .widget h2,.footer-widgets .widget h3{margin:0 0 14px;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.footer-widgets .widget li{list-style:none;margin:6px 0;font-size:.94rem}
+.footer-widgets .widget a:hover{color:var(--accent)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--muted)}
+.footer-bottom a:hover{color:var(--accent)}
+
+/* 顶栏已有搜索，隐藏 Blogger 自带的「搜索此博客」小工具 */
+.BlogSearch{display:none!important}
+/* 页脚底部已有 Powered by Blogger，隐藏 Blogger 自动添加的「由 Blogger 提供支持」小工具 */
+.Attribution{display:none!important}
+
+/* ---------- 回到顶部 ---------- */
+.to-top{
+  position:fixed;right:22px;bottom:22px;z-index:40;opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .3s,transform .3s,border-color .2s,color .2s;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:760px){
+  .header-inner{gap:12px;height:60px}
+  .menu-btn{display:inline-grid}
+  .nav-wrap{
+    position:absolute;top:60px;left:-20px;right:-20px;padding:0 20px;
+    max-height:0;overflow:hidden;background:var(--bg);transition:max-height .3s ease,padding .3s;
+  }
+  body.nav-open .nav-wrap{max-height:70vh;padding:10px 20px 18px;border-bottom:1px solid var(--border)}
+  .nav-list{flex-direction:column}
+  .nav-list a{padding:12px 14px;border-radius:12px}
+  .hero{padding:52px 0 28px}
+  .post-grid{grid-template-columns:1fr;gap:20px}
+  .post-header{padding:36px 0 24px}
+  .post-body{font-size:1.04rem}
+  .comments-wrap{padding:22px 18px}
+  .comments .comment-replies{margin-left:10px;padding-left:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+]]></b:skin>
+</head>
+
+<body expr:class='(data:view.isHomepage ? &quot;home &quot; : &quot;&quot;) + (data:view.isSingleItem ? &quot;single&quot; : &quot;multi&quot;)'>
+
+<div class='progress' id='progress'></div>
+
+<!-- ================= 顶栏 ================= -->
+<header class='site-header'>
+  <div class='container header-inner'>
+    <b:section class='brand-wrap' id='header' maxwidgets='1' showaddelement='no'>
+      <b:widget id='Header1' locked='true' title='博客标题（页眉）' type='Header' version='2' visible='true'>
+        <b:includable id='main'>
+          <a class='brand' expr:href='data:blog.homepageUrl'><data:title/></a>
+          <p class='brand-desc'><data:description/></p>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:section class='nav-wrap' id='nav' maxwidgets='1' showaddelement='no'>
+      <b:widget id='PageList1' locked='false' title='导航' type='PageList' version='2' visible='true'>
+        <b:includable id='main'>
+          <ul class='nav-list'>
+            <b:loop values='data:links' var='link'>
+              <li><a expr:class='data:link.isCurrentPage ? &quot;active&quot; : &quot;&quot;' expr:href='data:link.href'><data:link.title/></a></li>
+            </b:loop>
+          </ul>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <div class='header-actions'>
+      <button aria-label='搜索' class='icon-btn' id='search-toggle' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>
+      </button>
+      <button aria-label='切换深色模式' class='icon-btn' id='theme-toggle' type='button'>
+        <svg class='icon-moon' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/></svg>
+        <svg class='icon-sun' fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/></svg>
+      </button>
+      <button aria-label='菜单' class='icon-btn menu-btn' id='menu-toggle' type='button'>
+        <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-width='2' viewBox='0 0 24 24'><path d='M4 7h16M4 12h16M4 17h16'/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class='search-bar' id='search-bar'>
+    <form class='search-form' expr:action='data:blog.searchUrl' method='get'>
+      <input aria-label='搜索' autocomplete='off' class='search-input' name='q' placeholder='搜索文章，回车确认…' type='search'/>
+    </form>
+  </div>
+</header>
+
+<!-- ================= 主体 ================= -->
+<main class='main-wrap'>
+  <div class='container'>
+    <b:section class='main' id='main' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='博客文章' type='Blog' version='2' visible='true'>
+
+        <b:includable id='main' var='top'>
+          <b:if cond='data:view.isError'>
+            <div class='empty-state'>
+              <h1>404</h1>
+              <p>你要找的页面不存在，可能已被删除或地址有误。</p>
+              <a class='btn' expr:href='data:blog.homepageUrl'>返回首页</a>
+            </div>
+          <b:elseif cond='data:view.isMultipleItems'/>
+            <b:include name='listHeading'/>
+            <div class='post-grid'>
+              <b:loop values='data:posts' var='post'>
+                <b:include data='post' name='postCard'/>
+              </b:loop>
+            </div>
+            <b:include name='pager'/>
+          <b:else/>
+            <b:loop values='data:posts' var='post'>
+              <b:include data='post' name='postFull'/>
+            </b:loop>
+          </b:if>
+        </b:includable>
+
+        <!-- 标签 / 搜索 / 归档页标题 -->
+        <b:includable id='listHeading'>
+          <b:if cond='data:view.search.label'>
+            <div class='page-heading'><span class='kicker'>标签</span><h1><data:view.search.label/></h1></div>
+          <b:elseif cond='data:view.search.query'/>
+            <div class='page-heading'><span class='kicker'>搜索结果</span><h1><data:view.search.query/></h1></div>
+          <b:elseif cond='data:view.isArchive'/>
+            <div class='page-heading'><span class='kicker'>归档</span><h1><data:view.archive.rangeMessage/></h1></div>
+          </b:if>
+        </b:includable>
+
+        <!-- 列表卡片 -->
+        <b:includable id='postCard' var='post'>
+          <article class='card'>
+            <b:if cond='data:post.featuredImage'>
+              <a class='card-thumb' expr:href='data:post.url' expr:title='data:post.title'>
+                <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 960, &quot;16:9&quot;)' loading='lazy'/>
+              </a>
+            <b:else/>
+              <a class='card-thumb card-thumb--empty' expr:href='data:post.url' expr:title='data:post.title'><span>✦</span></a>
+            </b:if>
+            <div class='card-body'>
+              <b:if cond='data:post.labels'>
+                <b:loop index='li' values='data:post.labels' var='label'>
+                  <b:if cond='data:li == 0'>
+                    <a class='chip' expr:href='data:label.url'><data:label.name/></a>
+                  </b:if>
+                </b:loop>
+              </b:if>
+              <h2 class='card-title'><a expr:href='data:post.url'><data:post.title/></a></h2>
+              <p class='card-excerpt'><b:eval expr='snippet(data:post.body, {length: 140, links: false, linebreaks: false})'/></p>
+              <div class='card-meta'>
+                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                <b:if cond='data:post.numberOfComments gt 0'>
+                  <span class='dot'>•</span><span><data:post.numberOfComments/> 条评论</span>
+                </b:if>
+              </div>
+            </div>
+          </article>
+        </b:includable>
+
+        <!-- 文章 / 独立页面 -->
+        <b:includable id='postFull' var='post'>
+          <article class='post'>
+            <header class='post-header'>
+              <b:if cond='data:post.labels'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a class='chip' expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </b:if>
+              <h1 class='post-title'><data:post.title/></h1>
+              <div class='post-meta'>
+                <b:if cond='data:post.author.authorPhoto.image'>
+                  <img class='avatar' expr:alt='data:post.author.name' expr:src='resizeImage(data:post.author.authorPhoto.image, 68, &quot;1:1&quot;)'/>
+                </b:if>
+                <span class='author'><data:post.author.name/></span>
+                <span class='dot'>•</span>
+                <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                <span class='dot'>•</span>
+                <span id='read-time'>阅读中…</span>
+              </div>
+            </header>
+
+            <div class='post-body' id='post-body'><data:post.body/></div>
+
+            <footer class='post-footer'>
+              <div class='post-tags'>
+                <b:if cond='data:post.labels'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a class='chip' expr:href='data:label.url'># <data:label.name/></a>
+                  </b:loop>
+                </b:if>
+              </div>
+              <button class='share-btn' id='share-btn' type='button'>
+                <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v14'/></svg>
+                <span>分享</span>
+              </button>
+            </footer>
+
+            <b:if cond='data:view.isPost'>
+              <b:include name='pager'/>
+            </b:if>
+
+            <section class='comments-wrap' id='comments'>
+              <b:include data='post' name='commentPicker'/>
+            </section>
+          </article>
+        </b:includable>
+
+        <!-- 分页 / 上下篇 -->
+        <b:includable id='pager'>
+          <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+            <nav class='pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a class='pager-btn newer' expr:href='data:newerPageUrl'>← <b:if cond='data:view.isSingleItem'>上一篇<b:else/>较新文章</b:if></a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a class='pager-btn older' expr:href='data:olderPageUrl'><b:if cond='data:view.isSingleItem'>下一篇<b:else/>较早文章</b:if> →</a>
+              </b:if>
+            </nav>
+          </b:if>
+        </b:includable>
+
+      </b:widget>
+    </b:section>
+  </div>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class='site-footer'>
+  <div class='container'>
+    <b:section class='footer-widgets' id='footer-widgets' showaddelement='yes'></b:section>
+    <div class='footer-bottom'>
+      <span>© <span id='year'>2026</span> <a expr:href='data:blog.homepageUrl'><data:blog.title/></a></span>
+      <span>Powered by <a href='https://www.blogger.com' rel='nofollow noopener' target='_blank'>Blogger</a></span>
+    </div>
+  </div>
+</footer>
+
+<button aria-label='回到顶部' class='icon-btn to-top' id='to-top' type='button'>
+  <svg fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'><path d='M12 19V5M5 12l7-7 7 7'/></svg>
+</button>
+
+<script>//<![CDATA[
+(function(){
+  var root = document.documentElement;
+  function $(id){ return document.getElementById(id); }
+
+  // 深色模式
+  var themeBtn = $('theme-toggle');
+  if (themeBtn) themeBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // 搜索栏
+  var sBtn = $('search-toggle'), sBar = $('search-bar');
+  if (sBtn && sBar) sBtn.addEventListener('click', function(){
+    sBar.classList.toggle('open');
+    if (sBar.classList.contains('open')) {
+      var input = sBar.querySelector('input');
+      if (input) setTimeout(function(){ input.focus(); }, 150);
+    }
+  });
+
+  // 移动端菜单
+  var mBtn = $('menu-toggle');
+  if (mBtn) mBtn.addEventListener('click', function(){ document.body.classList.toggle('nav-open'); });
+
+  // 导航里的站外链接（YouTube / GitHub / X 等）：新窗口打开并加 ↗ 标记
+  var navLinks = document.querySelectorAll('.nav-list a[href^="http"]');
+  for (var n = 0; n < navLinks.length; n++) {
+    if (navLinks[n].hostname !== location.hostname) {
+      navLinks[n].target = '_blank';
+      navLinks[n].rel = 'noopener';
+      navLinks[n].classList.add('ext');
+    }
+  }
+
+  // 首页 Hero 描述：取自博客说明
+  var desc = document.querySelector('.brand-desc'), heroDesc = $('hero-desc');
+  if (desc && heroDesc && desc.textContent.trim()) heroDesc.textContent = desc.textContent.trim();
+
+  // 阅读时长（中文按 400 字/分钟，英文按 220 词/分钟）
+  var body = $('post-body'), rt = $('read-time');
+  if (body && rt) {
+    var txt = body.textContent || '';
+    var cjk = (txt.match(/[㐀-鿿]/g) || []).length;
+    var words = (txt.replace(/[㐀-鿿]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length;
+    var min = Math.max(1, Math.round(cjk / 400 + words / 220));
+    rt.textContent = '约 ' + min + ' 分钟阅读';
+  }
+
+  // 代码块：给每个 <pre> 加标题栏（语言 / 自动换行 / 复制）
+  function guessLang(pre){
+    var code = pre.querySelector('code');
+    var cls = ((pre.className || '') + ' ' + (code ? code.className : '') + ' ' + (pre.getAttribute('data-lang') || ''));
+    var m = cls.match(/(?:language-|lang-|brush:\s*)([\w#+-]+)/i) || (pre.getAttribute('data-lang') ? [0, pre.getAttribute('data-lang')] : null);
+    var names = { sh:'Shell', bash:'Shell', shell:'Shell', zsh:'Shell', ps:'PowerShell', powershell:'PowerShell',
+      js:'JavaScript', javascript:'JavaScript', ts:'TypeScript', py:'Python', python:'Python', json:'JSON',
+      yaml:'YAML', yml:'YAML', html:'HTML', xml:'XML', css:'CSS', go:'Go', kotlin:'Kotlin', kt:'Kotlin',
+      pascal:'Pascal', delphi:'Pascal', ini:'INI', toml:'TOML', nginx:'Nginx', sql:'SQL', c:'C', cpp:'C++' };
+    if (m) { var k = m[1].toLowerCase(); return names[k] || m[1].toUpperCase(); }
+    var t = (pre.innerText || '').trim();
+    if (/^[\[{]/.test(t)) { try { JSON.parse(t); return 'JSON'; } catch (e) {} }
+    if (/^(\$\s|#\s|sudo|apt|yum|dnf|chmod|chown|cd|curl|wget|bash|sh|systemctl|docker|git|npm|pnpm|pip|echo|export|mkdir|cp|mv|rm|ls|cat|nano|vim|vi|ssh|tar|unzip|journalctl|ufw|iptables)\b/m.test(t)) return 'Shell';
+    if (/^[\w-]+:\s/m.test(t) && !/[{};]/.test(t)) return 'YAML';
+    return '代码';
+  }
+  function copyText(text, ok){
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, function(){ fallbackCopy(text) && ok(); });
+    } else if (fallbackCopy(text)) ok();
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    var r = false; try { r = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return r;
+  }
+  if (body) {
+    var pres = body.querySelectorAll('pre');
+    var ICON_CODE = '<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>';
+    var ICON_WRAP = '<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h13a3 3 0 0 1 0 6h-4M15 16l-2 2 2 2M4 18h5"/></svg>';
+    var ICON_COPY = '<svg class="i-copy" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="12" rx="2.5" width="12" x="9" y="9"/><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H15"/></svg>'
+                  + '<svg class="i-check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    for (var c = 0; c < pres.length; c++) (function(pre){
+      if (pre.closest('.code-block')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'code-block';
+      if (pre.querySelector('[style*="color"]')) wrap.className += ' colored';
+
+      var head = document.createElement('div');
+      head.className = 'code-head';
+      var lang = document.createElement('span');
+      lang.className = 'code-lang';
+      lang.innerHTML = ICON_CODE;
+      lang.appendChild(document.createTextNode(guessLang(pre)));
+
+      var actions = document.createElement('div');
+      actions.className = 'code-actions';
+      var wrapBtn = document.createElement('button');
+      wrapBtn.type = 'button'; wrapBtn.className = 'code-btn';
+      wrapBtn.title = '自动换行'; wrapBtn.setAttribute('aria-label', '自动换行');
+      wrapBtn.innerHTML = ICON_WRAP;
+      wrapBtn.addEventListener('click', function(){
+        wrap.classList.toggle('wrap');
+        wrapBtn.classList.toggle('on', wrap.classList.contains('wrap'));
+      });
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'code-btn';
+      copyBtn.title = '复制'; copyBtn.setAttribute('aria-label', '复制代码');
+      copyBtn.innerHTML = ICON_COPY;
+      copyBtn.addEventListener('click', function(){
+        var text = (pre.innerText || pre.textContent || '').replace(/ /g, ' ').replace(/\n+$/, '');
+        copyText(text, function(){
+          copyBtn.classList.add('done'); copyBtn.title = '已复制';
+          setTimeout(function(){ copyBtn.classList.remove('done'); copyBtn.title = '复制'; }, 1600);
+        });
+      });
+
+      actions.appendChild(wrapBtn);
+      actions.appendChild(copyBtn);
+      head.appendChild(lang);
+      head.appendChild(actions);
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(head);
+      wrap.appendChild(pre);
+    })(pres[c]);
+  }
+
+  // 文章目录：从正文 h2/h3/h4 自动生成，少于 3 个标题则不显示
+  var tocHeads = [], tocLinks = [], tocActive = -1, tocInner = null;
+  if (body) {
+    var hs = body.querySelectorAll('h2, h3, h4');
+    var list = [];
+    for (var h = 0; h < hs.length; h++) { if (hs[h].textContent.trim()) list.push(hs[h]); }
+    if (list.length >= 3) {
+      var minLv = 4;
+      for (h = 0; h < list.length; h++) minLv = Math.min(minLv, +list[h].tagName.charAt(1));
+
+      var toc = document.createElement('nav');
+      toc.className = 'toc';
+      toc.setAttribute('aria-label', '文章目录');
+      tocInner = document.createElement('div');
+      tocInner.className = 'toc-inner';
+      var title = document.createElement('p');
+      title.className = 'toc-title';
+      title.textContent = '本页内容';
+      var ul = document.createElement('ul');
+      ul.className = 'toc-list';
+
+      for (h = 0; h < list.length; h++) {
+        var el = list[h];
+        if (!el.id) el.id = 'sec-' + (h + 1);
+        var li = document.createElement('li');
+        li.className = 'lv-' + (+el.tagName.charAt(1) - minLv + 1);
+        var a = document.createElement('a');
+        a.href = '#' + el.id;
+        a.textContent = el.textContent.trim();
+        li.appendChild(a);
+        ul.appendChild(li);
+        tocHeads.push(el);
+        tocLinks.push(a);
+      }
+
+      tocInner.appendChild(title);
+      tocInner.appendChild(ul);
+      toc.appendChild(tocInner);
+      body.parentNode.insertBefore(toc, body);
+      document.body.classList.add('has-toc');
+
+      // 手机/窄屏：点标题展开收起；点目录项后自动收起
+      title.addEventListener('click', function(){
+        if (window.innerWidth < 1200) toc.classList.toggle('open');
+      });
+      ul.addEventListener('click', function(e){
+        if (e.target.tagName === 'A' && window.innerWidth < 1200) toc.classList.remove('open');
+      });
+    }
+  }
+
+  function updateToc(){
+    if (!tocHeads.length) return;
+    var cur = 0;
+    for (var k = 0; k < tocHeads.length; k++) {
+      if (tocHeads[k].getBoundingClientRect().top < 120) cur = k; else break;
+    }
+    if (cur === tocActive) return;
+    if (tocActive > -1) tocLinks[tocActive].classList.remove('active');
+    tocLinks[cur].classList.add('active');
+    tocActive = cur;
+    // 目录很长时，让高亮项保持在可视范围内（不影响页面滚动）
+    if (tocInner && tocInner.scrollHeight > tocInner.clientHeight) {
+      var link = tocLinks[cur];
+      var top = link.getBoundingClientRect().top - tocInner.getBoundingClientRect().top + tocInner.scrollTop;
+      if (top < tocInner.scrollTop || top > tocInner.scrollTop + tocInner.clientHeight - 40) {
+        tocInner.scrollTop = top - tocInner.clientHeight / 3;
+      }
+    }
+  }
+
+  // 滚动相关：进度条 / 顶栏阴影 / 回到顶部 / 目录高亮
+  var bar = $('progress'), header = document.querySelector('.site-header'), toTop = $('to-top');
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if (header) header.classList.toggle('scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('show', y > 600);
+    if (bar && body) {
+      var start = body.offsetTop, total = body.offsetHeight - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, (y - start + 100) / total)) : 0;
+      bar.style.transform = 'scaleX(' + p + ')';
+    }
+    updateToc();
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // 分享：优先系统分享，否则复制链接
+  var share = $('share-btn');
+  if (share) share.addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    var label = share.querySelector('span');
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function(){});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(function(){
+        if (label) { label.textContent = '已复制链接 ✓'; setTimeout(function(){ label.textContent = '分享'; }, 1600); }
+      });
+    }
+  });
+
+  // 外链新窗口打开
+  if (body) {
+    var links = body.querySelectorAll('a[href^="http"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].hostname !== location.hostname) { links[i].target = '_blank'; links[i].rel = 'noopener'; }
+    }
+  }
+
+  var year = $('year');
+  if (year) year.textContent = new Date().getFullYear();
+})();
+//]]></script>
+
+</body>
+</html>
